@@ -1,0 +1,192 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user sleep schedule, streak stats, and alarm preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "avatarInitials": { "type": "string", "description": "1-3 letter monogram for avatar." },
+        "bedtimeHour": { "type": "integer", "description": "Planned bedtime hour (0-23)." },
+        "bedtimeMinute": { "type": "integer", "description": "Planned bedtime minute (0-59)." },
+        "wakeHour": { "type": "integer", "description": "Target wake-up hour (0-23)." },
+        "wakeMinute": { "type": "integer", "description": "Target wake-up minute (0-59)." },
+        "sleepingNow": { "type": "boolean", "description": "True while user has pressed Sleep Now and not yet woken up." },
+        "lastSleepStartMillis": { "type": "integer", "description": "Epoch millis when Sleep Now was pressed." },
+        "lastWakeUpMillis": { "type": "integer", "description": "Epoch millis of the last wake-up check-in." },
+        "currentStreak": { "type": "integer", "description": "Current consecutive on-time wake-up streak." },
+        "bestStreak": { "type": "integer", "description": "All-time best on-time wake-up streak." },
+        "totalWakeAttempts": { "type": "integer", "description": "Total completed wake-up check-ins." },
+        "onTimeWakeCount": { "type": "integer", "description": "Total on-time wake-up check-ins." },
+        "consistencyScore": { "type": "integer", "description": "Composite consistency score for global ranking." },
+        "preferredToneName": { "type": "string", "description": "Name of user's selected default alarm tone." },
+        "postSleepScreenTimeSec": { "type": "integer", "description": "Optional screen-on seconds accumulated after pressing Sleep Now (0-86400)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId", "displayName", "avatarInitials",
+        "bedtimeHour", "bedtimeMinute", "wakeHour", "wakeMinute",
+        "sleepingNow", "lastSleepStartMillis", "lastWakeUpMillis",
+        "currentStreak", "bestStreak", "totalWakeAttempts",
+        "onTimeWakeCount", "consistencyScore", "preferredToneName",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "AlarmItem": {
+      "title": "AlarmItem",
+      "description": "User-configured alarm synced to cloud with custom notification sound metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "label": { "type": "string", "description": "Alarm label." },
+        "hour": { "type": "integer", "description": "Alarm hour (0-23)." },
+        "minute": { "type": "integer", "description": "Alarm minute (0-59)." },
+        "enabled": { "type": "boolean", "description": "Whether the alarm is currently armed." },
+        "repeatDays": { "type": "array", "description": "Days of week (1=Mon..7=Sun)." },
+        "soundType": { "type": "string", "enum": ["BUILTIN", "SYSTEM", "CUSTOM_MP3"], "description": "Category of alarm tone." },
+        "soundName": { "type": "string", "description": "Display title of the alarm sound." },
+        "soundUri": { "type": "string", "description": "Local file path or content URI for the tone." },
+        "vibrate": { "type": "boolean", "description": "Whether vibration is enabled." },
+        "linkedRoomId": { "type": "string", "description": "Optional challenge room or duel ID linked to this alarm." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId", "label", "hour", "minute", "enabled", "repeatDays",
+        "soundType", "soundName", "soundUri", "vibrate", "linkedRoomId",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "SleepLog": {
+      "title": "SleepLog",
+      "description": "Daily record of bedtime, wake-up check-in, sleep duration, and on-time result.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "dateKey": { "type": "string", "description": "ISO date key (YYYY-MM-DD)." },
+        "sleepStartMillis": { "type": "integer", "description": "Epoch millis when Sleep Now was pressed." },
+        "targetWakeMillis": { "type": "integer", "description": "Scheduled wake-up epoch millis." },
+        "actualWakeMillis": { "type": "integer", "description": "Actual check-in epoch millis." },
+        "sleepDurationMinutes": { "type": "integer", "description": "Calculated sleep duration in minutes." },
+        "onTime": { "type": "boolean", "description": "Whether the user woke up within the on-time grace window." },
+        "roomId": { "type": "string", "description": "Associated room ID if checked in for a challenge." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId", "dateKey", "sleepStartMillis", "targetWakeMillis",
+        "actualWakeMillis", "sleepDurationMinutes", "onTime", "roomId",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Publicly visible consistency metrics for the global leaderboard (no PII).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the ranked player." },
+        "displayName": { "type": "string", "description": "Public display name." },
+        "avatarInitials": { "type": "string", "description": "1-3 letter monogram." },
+        "publicVisible": { "type": "boolean", "description": "Must be true to appear on the global leaderboard." },
+        "currentStreak": { "type": "integer", "description": "Current on-time wake-up streak." },
+        "bestStreak": { "type": "integer", "description": "Best on-time wake-up streak." },
+        "onTimeRate": { "type": "integer", "description": "On-time wake-up success percentage (0-100)." },
+        "onTimeWakeCount": { "type": "integer", "description": "Total on-time wake-ups." },
+        "totalWakeAttempts": { "type": "integer", "description": "Total wake-up check-ins." },
+        "consistencyScore": { "type": "integer", "description": "Weighted consistency score for ranking." },
+        "lastStatus": { "type": "string", "enum": ["AWAKE", "SLEEPING", "SNOOZED", "READY"], "description": "Current player status." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId", "displayName", "avatarInitials", "publicVisible",
+        "currentStreak", "bestStreak", "onTimeRate", "onTimeWakeCount",
+        "totalWakeAttempts", "consistencyScore", "lastStatus",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "ChallengeRoom": {
+      "title": "ChallengeRoom",
+      "description": "Multiplayer morning challenge room or 1v1 wake-up duel.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string", "description": "Creator Firebase Auth UID." },
+        "creatorName": { "type": "string", "description": "Creator public display name." },
+        "title": { "type": "string", "description": "Challenge or duel title." },
+        "description": { "type": "string", "description": "Short challenge description." },
+        "roomType": { "type": "string", "enum": ["CHALLENGE", "DUEL"], "description": "Whether this is a group challenge or 1v1 wake-up duel." },
+        "inviteCode": { "type": "string", "description": "Shareable invite code." },
+        "targetHour": { "type": "integer", "description": "Target wake-up hour (0-23)." },
+        "targetMinute": { "type": "integer", "description": "Target wake-up minute (0-59)." },
+        "graceMinutes": { "type": "integer", "description": "Allowed grace window in minutes (1-30)." },
+        "status": { "type": "string", "enum": ["ACTIVE", "COMPLETED"], "description": "Room lifecycle state." },
+        "openToJoin": { "type": "boolean", "description": "Whether new members can discover or join this room." },
+        "memberUids": { "type": "array", "description": "Bounded list of participating user UIDs (max 50; max 2 for DUEL)." },
+        "memberCount": { "type": "integer", "description": "Current number of participants." },
+        "wokeUpCount": { "type": "integer", "description": "Number of participants awake today." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "creatorId", "creatorName", "title", "description", "roomType",
+        "inviteCode", "targetHour", "targetMinute", "graceMinutes",
+        "status", "openToJoin", "memberUids", "memberCount", "wokeUpCount",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "RoomMemberProgress": {
+      "title": "RoomMemberProgress",
+      "description": "Live per-member sleep and wake-up progress visible to everyone in the room.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Member Firebase Auth UID (matches document ID)." },
+        "roomId": { "type": "string", "description": "Parent room ID." },
+        "displayName": { "type": "string", "description": "Member public display name." },
+        "avatarInitials": { "type": "string", "description": "1-3 letter monogram." },
+        "status": { "type": "string", "enum": ["AWAKE", "SLEEPING", "SNOOZED", "READY"], "description": "Real-time member status." },
+        "sleepStartMillis": { "type": "integer", "description": "Epoch millis when member tapped Sleep Now." },
+        "wokeUpMillis": { "type": "integer", "description": "Epoch millis when member checked in awake." },
+        "onTimeToday": { "type": "boolean", "description": "Whether member woke up on time today." },
+        "currentStreak": { "type": "integer", "description": "Member's current streak." },
+        "onTimeRate": { "type": "integer", "description": "Member's on-time percentage (0-100)." },
+        "visibleToRoom": { "type": "boolean", "description": "Visibility flag for room progress listing." },
+        "postSleepScreenTimeSec": { "type": "integer", "description": "Optional screen-on seconds accumulated after pressing Sleep Now (0-86400)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId", "roomId", "displayName", "avatarInitials", "status",
+        "sleepStartMillis", "wokeUpMillis", "onTimeToday", "currentStreak",
+        "onTimeRate", "visibleToRoom", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user sleep schedule, streaks, and alarm preferences."
+    },
+    "/users/{userId}/alarms/{alarmId}": {
+      "schema": { "$ref": "#/entities/AlarmItem" },
+      "description": "Personal and challenge-linked alarms owned by the user."
+    },
+    "/users/{userId}/sleepLogs/{logId}": {
+      "schema": { "$ref": "#/entities/SleepLog" },
+      "description": "Historical sleep and wake-up check-in records owned by the user."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Global consistency leaderboard entries (no PII)."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/ChallengeRoom" },
+      "description": "Active morning challenge rooms and 1v1 wake-up duels."
+    },
+    "/rooms/{roomId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/RoomMemberProgress" },
+      "description": "Real-time sleep and wake-up progress for each member in a room."
+    }
+  }
+}

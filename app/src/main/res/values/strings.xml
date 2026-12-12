@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">DawnClub</string>
+    <string name="tagline_sunrise">Rise together. Own every morning.</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="nav_alarms">Alarms</string>
+    <string name="nav_challenges">Challenges</string>
+    <string name="nav_leaderboard">Ranks</string>
+    <string name="nav_sounds">Sounds</string>
+    <string name="profile_settings">Profile Settings</string>
+    <string name="sleep_now">Sleep Now</string>
+    <string name="wake_up_checkin">I\'m Awake!</string>
+    <string name="snooze_alarm">Snooze 5 min</string>
+    <string name="share_morning_win">Share Morning Win</string>
+    <string name="upload_mp3_tone">Upload MP3 Tone</string>
+    <string name="create_duel_or_room">New Challenge</string>
+    <string name="join_by_code">Join Code</string>
+    <string name="test_alarm_now">Test Alarm</string>
+    <string name="alarm_channel_name">DawnClub Alarms</string>
+    <string name="alarm_channel_description">High-priority alarm notifications with custom MP3 and ringtone playback.</string>
+</resources>

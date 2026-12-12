@@ -1,0 +1,6 @@
+{
+  "name": "DawnClub",
+  "description": "Multiplayer alarm clock with sleep tracking, morning challenge rooms, custom notification sounds, global leaderboard, and social sharing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
